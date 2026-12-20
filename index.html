@@ -2,13 +2,8 @@
 layout: default
 ---
 
-<section class="home-intro">
-  <h1>Notes on Engineering, AI &amp; Systems</h1>
-  <p>{{ site.description }} — sharing practical write-ups, frameworks, and experiments by {{ site.name }}.</p>
-</section>
-
-<div class="section-label">
-  <span>Latest Writing</span>
+<div class="home-heading">
+  <h1>Writing</h1>
   <span>{{ site.posts | size }} posts</span>
 </div>
 
@@ -17,18 +12,16 @@ layout: default
     {% assign words = post.content | strip_html | number_of_words %}
     {% assign mins = words | divided_by: 200 %}
     {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-    <a class="post-card" href="{{ site.baseurl }}{{ post.url }}">
+    <a class="post-item" href="{{ site.baseurl }}{{ post.url }}">
       <div class="post-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
         <span class="meta-dot">&bull;</span>
         <span>{{ mins }} min read</span>
       </div>
 
-      <h2 class="post-card-title">{{ post.title }}</h2>
+      <h2 class="post-item-title">{{ post.title }}</h2>
 
-      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncatewords: 36 }}</p>
-
-      <span class="read-more">Read article <span aria-hidden="true">&rarr;</span></span>
+      <p class="post-item-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p>
     </a>
   {% endfor %}
 </div>
